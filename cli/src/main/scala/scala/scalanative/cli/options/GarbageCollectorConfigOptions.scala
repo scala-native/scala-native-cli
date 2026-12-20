@@ -18,6 +18,7 @@ case class GarbageCollectorConfigOptions(
     logFile: Option[String] = None,
     statsFile: Option[String] = None,
     statsEnabled: Option[Boolean] = None,
+    metricsEnabled: Option[Boolean] = None,
     trapBasedYieldPoints: Option[Boolean] = None
 )
 
@@ -124,6 +125,13 @@ object GarbageCollectorConfigOptions {
       .optional()
       .action((x, c) => update(c)(_.copy(statsEnabled = Some(x))))
       .text("Shall GC statistics be collected, immix and commix only.")
+    parser
+      .opt[Boolean]("gc-metrics-enabled")
+      .optional()
+      .action((x, c) => update(c)(_.copy(metricsEnabled = Some(x))))
+      .text(
+        "Shall GC count per-thread allocated bytes and memory pools for java.lang.management. [true]"
+      )
     parser
       .opt[Boolean]("gc-trap-based-yieldpoints")
       .optional()

@@ -121,6 +121,9 @@ object ConfigConverter {
       .withLinktimeProperties(ltp)
       .withBuildTarget(options.nativeConfig.buildTarget)
       .withIncrementalCompilation(options.nativeConfig.incrementalCompilation)
+      .withEmitTextualIR(
+        options.nativeConfig.emitTextualIR.getOrElse(default.emitTextualIR)
+      )
       .withOptimizerConfig(generateOptimizerConfig(options.optimizerConifg))
       .withBaseName(baseName)
       .withMultithreading(options.nativeConfig.multithreading)
@@ -207,9 +210,10 @@ object ConfigConverter {
     val c12 =
       options.statsFile.foldLeft(c11)((c, v) => c.withStatsFile(Paths.get(v)))
     val c13 = options.statsEnabled.foldLeft(c12)(_.withStatsEnabled(_))
-    val c14 =
-      options.trapBasedYieldPoints.foldLeft(c13)(_.withTrapBasedYieldPoints(_))
-    c14
+    val c14 = options.metricsEnabled.foldLeft(c13)(_.withMetricsEnabled(_))
+    val c15 =
+      options.trapBasedYieldPoints.foldLeft(c14)(_.withTrapBasedYieldPoints(_))
+    c15
   }
 
   private def generateConfig(

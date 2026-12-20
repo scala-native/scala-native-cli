@@ -206,7 +206,8 @@ class ConfigConverterTest extends AnyFlatSpec {
       config = dummyConfigOptions,
       nativeConfig = NativeConfigOptions(
         multithreading = Some(true),
-        incrementalCompilation = true
+        incrementalCompilation = true,
+        emitTextualIR = Some(true)
       )
     )
     val optionsNegative = LinkerOptions(
@@ -214,7 +215,8 @@ class ConfigConverterTest extends AnyFlatSpec {
       config = dummyConfigOptions,
       nativeConfig = NativeConfigOptions(
         multithreading = Some(false),
-        incrementalCompilation = false
+        incrementalCompilation = false,
+        emitTextualIR = Some(false)
       )
     )
     val parsed = for {
@@ -233,6 +235,7 @@ class ConfigConverterTest extends AnyFlatSpec {
         assert(
           positive.useIncrementalCompilation != negative.useIncrementalCompilation
         )
+        assert(positive.emitTextualIR != negative.emitTextualIR)
       }
     )
   }
@@ -287,7 +290,8 @@ class ConfigConverterTest extends AnyFlatSpec {
         syncTimeoutMs = Some(1500),
         logLevel =
           Some(GarbageCollectorConfigOptions.logLevelRead.reads("warn")),
-        statsEnabled = Some(true)
+        statsEnabled = Some(true),
+        metricsEnabled = Some(false)
       )
     )
     val parsed = ConfigConverter
@@ -300,6 +304,7 @@ class ConfigConverterTest extends AnyFlatSpec {
     assert(parsed.syncTimeout.contains(1500.millis))
     assert(parsed.logLevel.contains(LogLevel.Warn))
     assert(parsed.statsEnabled.contains(true))
+    assert(parsed.metricsEnabled.contains(false))
     assert(parsed.threads.isEmpty)
   }
 }
