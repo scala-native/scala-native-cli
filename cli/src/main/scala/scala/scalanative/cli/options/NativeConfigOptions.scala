@@ -21,6 +21,7 @@ case class NativeConfigOptions(
     resourceExcludePatterns: List[String] = Nil,
     multithreading: Option[Boolean] = None,
     incrementalCompilation: Boolean = false,
+    emitTextualIR: Option[Boolean] = None,
     baseName: Option[String] = None,
     ltp: List[String] = List.empty,
     linkingOption: List[String] = List.empty,
@@ -154,6 +155,15 @@ object NativeConfigOptions {
       )
       .text(
         "Shall use incremental compilation mode for builds? (experimental) [false]"
+      )
+    parser
+      .opt[Boolean]("emit-textual-ir")
+      .optional()
+      .action((x, c) =>
+        c.copy(nativeConfig = c.nativeConfig.copy(emitTextualIR = Some(x)))
+      )
+      .text(
+        "Shall code generation write textual LLVM IR (.ll) instead of bitcode (.bc)? [false]"
       )
     parser
       .opt[Boolean]("multithreading")

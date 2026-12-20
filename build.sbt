@@ -2,7 +2,7 @@ import scala.util.Properties.envOrNone
 
 val ScalaNativeVersion = envOrNone("CI_NATIVE_VERSION")
   .filterNot(_.isEmpty)
-  .getOrElse("0.5.13")
+  .getOrElse("0.5.14")
 
 val scala2_12 = "2.12.21"
 val scala2_13 = "2.13.18"
