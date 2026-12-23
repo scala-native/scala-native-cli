@@ -1,19 +1,31 @@
 # scala-native-cli
 
-Command Line Interface for the various components of Scala Native. 
+> [!IMPORTANT]
+> **This repository has moved and is archived.**
+> The Scala Native command line interface is now developed in the main
+> [scala-native/scala-native](https://github.com/scala-native/scala-native)
+> repository, in the [`cli`](https://github.com/scala-native/scala-native/tree/main/cli) directory.
+> Please open issues and pull requests there.
 
-* scala-native-c compiles the Scala code to NIR (Native Intermediate Representation).
-* scala-native-ld links and optimises the NIR code to a binary file.
-* scala-native-p allows to view the compiled NIR code.
+## What changed
 
-Please note that this api is meant for Scala Native power users. For a more friendly Scala Native building experience please consider using 
-the dedicated [sbt plugin](https://scala-native.readthedocs.io/en/stable/user/sbt.html#minimal-sbt-project) or [scala-cli](https://scala-cli.virtuslab.org).
+* **Artifact coordinates are unchanged.** It is still published as
+  `org.scala-native:scala-native-cli_<scala-binary-version>` with the same
+  version as Scala Native. Tools such as [scala-cli](https://scala-cli.virtuslab.org)
+  need no changes.
+* **0.5.14 is the last version built from this repository.** Scala Native 0.5.15
+  and later publish the CLI as part of the main Scala Native release.
+* **Documentation** now lives in the Scala Native docs, see
+  [Command line interface](https://github.com/scala-native/scala-native/blob/main/docs/user/cli.md).
 
-## Usage
+## About
 
-`scala-native-ld --help` will bring up possible options and syntax. 
-Since options are dependent on the used version of scala-native-cli, please use it for further instructions.
+Command Line Interface for the Scala Native linker, meant for tools building on
+Scala Native. For a friendlier experience, use the
+[sbt plugin](https://scala-native.readthedocs.io/en/stable/user/sbt.html#minimal-sbt-project)
+or [scala-cli](https://scala-cli.virtuslab.org).
 
-## Logging
+* `scala-native-ld` links and optimises NIR into a native binary or library.
+* `scala-native-p` prints the NIR of compiled classes.
 
-For logging purposes, a default Scala Native logger is used. By default it will only show `Error` messages, but its verbosity can be increased with a -v flag.
+Run `scala-native-ld --help` to list the options supported by a given version.
